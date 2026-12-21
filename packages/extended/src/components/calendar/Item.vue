@@ -73,13 +73,17 @@ const { t } = useI18n();
           {{ game.homeTeamScore }} : {{ game.awayTeamScore }}
         </span>
 
-        <span v-if="game.gameStatus === 3" class="text-xl font-bold">
+        <div v-if="game.gameStatus === 3" class="text-xl font-bold">
           {{ t('game.status.jury') }}
-        </span>
+        </div>
 
-        <span v-if="game.gameStatus === 4" class="text-xl font-bold">
+        <div v-if="game.gameStatus === 4" class="text-xl font-bold">
           {{ t('game.status.delayed') }}
-        </span>
+        </div>
+
+        <div v-if="game.closedDoors" class="text-xl font-bold">
+          {{ t('game.status.closedDoors') }}
+        </div>
       </a>
       <template v-if="game.gameStatus > 0">
         <div class="text-sm text-muted is-whitespace-nowrap">

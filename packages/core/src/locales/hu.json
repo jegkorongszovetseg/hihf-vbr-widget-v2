@@ -447,7 +447,8 @@
     },
     "status": {
       "jury": "Versenybíróság",
-      "delayed": "Elhalasztva"
+      "delayed": "Elhalasztva",
+      "closedDoors": "Zártkapus"
     },
     "period": {
       "wu": "Bemelegítés",
