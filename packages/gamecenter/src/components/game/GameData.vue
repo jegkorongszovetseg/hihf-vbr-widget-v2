@@ -130,6 +130,10 @@ const mjszTvLink = computed(() => createMjszTvLink({ locale: props.locale, gameI
           <span class="badge lg inverted">{{ t('game.status.delayed') }}</span>
         </p>
 
+        <p v-if="gameData.closedDoors" class="is-game-status">
+          <span class="badge lg inverted">{{ t('game.status.closedDoors') }}</span>
+        </p>
+
         <GamePeriodProgress v-if="gameData.gameStatus === 1" :game-data="gameData" />
 
         <div class="game-result" :class="[{ live: gameData.gameStatus === 1 }]">

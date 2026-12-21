@@ -447,7 +447,8 @@
     },
     "status": {
       "jury": "Jury result",
-      "delayed": "Game delayed"
+      "delayed": "Game delayed",
+      "closedDoors": "Closed Doors"
     },
     "period": {
       "wu": "Preparation",
