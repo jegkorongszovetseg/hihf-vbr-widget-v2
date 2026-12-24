@@ -5,6 +5,7 @@ import { useUrlSearchParams } from '@vueuse/core';
 import { computed } from 'vue';
 import en from '../../locales/en.json';
 import hu from '../../locales/hu.json';
+import ro from '../../locales/ro.json';
 import DataProvider from './DataProvider.vue';
 import PageGames from './pages/Games.vue';
 import PageInfo from './pages/Info.vue';
@@ -44,7 +45,7 @@ const props = defineProps({
   },
 });
 
-const messages = { en, hu };
+const messages = { en, hu, ro };
 
 const params = useUrlSearchParams('history');
 
