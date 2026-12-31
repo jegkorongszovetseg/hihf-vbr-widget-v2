@@ -9,4 +9,5 @@ export * from './utils/get-websocket-url';
 export * from './utils/ramda';
 export * from './utils/resolvers';
 export * from './utils/scroll';
+export * from './utils/section-tree';
 export * from './utils/string';

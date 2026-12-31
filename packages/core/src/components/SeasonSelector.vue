@@ -25,13 +25,23 @@ const props = defineProps({
     default: 0,
   },
 
+  phases: {
+    type: Object,
+    default: () => ({}),
+  },
+
+  phaseId: {
+    type: Number,
+    default: 0,
+  },
+
   isSectionSelectionDisabled: {
     type: Boolean,
     default: false,
   },
 });
 
-const emit = defineEmits(['onChangeSeason', 'onChangeSection']);
+const emit = defineEmits(['onChangeSeason', 'onChangeSection', 'onChangePhase']);
 
 const { t } = useI18n();
 
@@ -44,8 +54,17 @@ const championshipId = computed({
   },
 });
 
-function changeSection(id) {
-  emit('onChangeSection', id);
+const sectionId = computed({
+  get() {
+    return props.sectionId;
+  },
+  set(value) {
+    emit('onChangeSection', value);
+  },
+});
+
+function changePhase(id) {
+  emit('onChangePhase', id);
 }
 </script>
 
@@ -58,19 +77,27 @@ function changeSection(id) {
         </option>
       </BaseSelect>
     </FormField>
+    <FormField v-if="sections[0]?.children?.length > 1" :label="t('selection.section')" name="section">
+      <BaseSelect id="sections" v-model="sectionId">
+        <option v-for="section in sections[0]?.children ?? []" :key="section.id" :value="section.phaseTypeId">
+          {{ section.name }}
+        </option>
+      </BaseSelect>
+    </FormField>
+
     <slot />
   </div>
-  <nav v-if="!isSectionSelectionDisabled" class="tabs underlined mb-md">
+  <nav v-if="props.phases?.children?.length > 0 && !isSectionSelectionDisabled" class="tabs underlined mb-md">
     <div role="tablist" :aria-label="t('selection.sections')">
       <button
-        v-for="section in sections"
-        :key="section.phaseId"
+        v-for="phase in props.phases.children"
+        :key="phase.phaseId"
         role="tab"
         type="button"
-        :aria-selected="section.phaseName === sectionId"
-        @click="changeSection(section)"
+        :aria-selected="phase.phaseId === props.phaseId"
+        @click="changePhase(phase.phaseId)"
       >
-        {{ section.phaseName }}
+        {{ phase.name }}
       </button>
     </div>
   </nav>

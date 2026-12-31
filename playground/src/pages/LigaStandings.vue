@@ -14,6 +14,6 @@ import { store } from '../store.js';
 <template>
   <div class="p-5">
     <!-- <StandingsLiga :locale="store.locale" championship-name="Erste Liga"></StandingsLiga> -->
-    <mjsz-vbr-standings-liga :locale="store.locale" championship-name="Erste Liga" />
+    <mjsz-vbr-standings-liga :locale="store.locale" championship-name="Andersen Liga" />
   </div>
 </template>

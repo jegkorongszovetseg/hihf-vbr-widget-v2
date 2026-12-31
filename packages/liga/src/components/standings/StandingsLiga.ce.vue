@@ -57,12 +57,15 @@ const externalTeamLink = teamId => externalTeamLinkResolver(props.externalTeamRe
             seasons,
             section,
             sections,
+            phases,
+            phaseId,
             liveRows,
             isLoading,
             standingsType,
             championshipId,
             isLiveStandingsActive,
             onSort,
+            changePhase,
             changeSeason,
             changeSection,
             onChangeStandingsType,
@@ -75,8 +78,11 @@ const externalTeamLink = teamId => externalTeamLinkResolver(props.externalTeamRe
             :championship-id="championshipId"
             :sections="sections"
             :section-id="section"
+            :phase-id="phaseId"
+            :phases="phases"
             @on-change-season="changeSeason"
             @on-change-section="changeSection"
+            @on-change-phase="changePhase"
           />
 
           <nav v-if="isLiveStandingsActive" class="tabs filled mb-md">

@@ -86,8 +86,8 @@
     "seasons": "Seasons"
   },
   "standings": {
-    "live": "Live",
-    "default": "Overall"
+    "live": "Live Standings",
+    "default": "Standings"
   },
   "nationality": {
     "hu": "Hungarian",
