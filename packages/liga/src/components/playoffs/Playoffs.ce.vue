@@ -1,9 +1,9 @@
 <script setup>
-import { ErrorNotice, I18NProvider, Image, LoadingIndicator, ResponsiveTable } from '@mjsz-vbr-elements/core/components';
-import { useErrorProvider, useServices } from '@mjsz-vbr-elements/core/composables';
+import { ErrorNotice, I18NProvider, Image, LoadingIndicator, ResponsiveTable, SeasonSelector } from '@mjsz-vbr-elements/core/components';
+import { useErrorProvider, useLazyLoadingState, useServices } from '@mjsz-vbr-elements/core/composables';
 import { gameProps } from '@mjsz-vbr-elements/core/props';
-import { externalGameLinkResolver, format, getLocalTimezone } from '@mjsz-vbr-elements/core/utils';
-import { computed } from 'vue';
+import { externalGameLinkResolver, format, getLocalTimezone, head } from '@mjsz-vbr-elements/core/utils';
+import { computed, onMounted, ref } from 'vue';
 import en from '../../locales/en.json';
 import hu from '../../locales/hu.json';
 
@@ -18,33 +18,56 @@ const props = defineProps({
     default: '',
   },
 
+  championshipName: {
+    type: String,
+    default: '',
+  },
+
   championshipId: {
     type: Number,
     default: 0,
   },
 
-  // externalGameResolver, isGameTargetExternal
+  // gameProps = externalGameResolver, isGameTargetExternal
   ...gameProps,
 });
 
 const DEFAULT_LIGA_GAME_RESOLVER = '/game/id/{gameId}';
 
+const timezone = getLocalTimezone();
+const messages = { en, hu };
+
+const championshipId = ref();
+const isLoaded = ref(false);
+
 const { onError, error, hasError } = useErrorProvider();
 
-const { state: playoffs, isLoading, execute } = useServices({
+const { state: seasons, isLoading: isSeasonsLoading, execute: fetchSeasons } = useServices({
   options: {
-    path: '/v2/playoffs-tree',
+    path: '/v2/championship-seasons',
     apiKey: props.apiKey,
-    params: computed(() => ({ championshipId: props.championshipId })),
+    params: computed(() => ({ championshipName: props.championshipName })),
   },
   onError,
 });
 
-execute();
+const { state: playoffs, isLoading: isPlayoffsLoading, execute } = useServices({
+  options: {
+    path: '/v2/playoffs-tree',
+    apiKey: props.apiKey,
+    params: computed(() => ({ championshipId: championshipId.value })),
+  },
+  onError,
+  onSuccess: () => isLoaded.value = true,
+});
 
-const timezone = getLocalTimezone();
+const isLoading = useLazyLoadingState([isSeasonsLoading, isPlayoffsLoading], { delay: 1000 });
 
-const messages = { en, hu };
+onMounted(async () => {
+  await fetchSeasons();
+  championshipId.value = props.championshipId || head(seasons.value)?.championshipId;
+  await execute();
+});
 
 function externalGameResolver(game) {
   return externalGameLinkResolver(props.externalGameResolver || DEFAULT_LIGA_GAME_RESOLVER, game);
@@ -54,6 +77,12 @@ const externalGameTarget = computed(() => props.isGameTargetExternal ? '_blank' 
 
 const formatGameDate = date => format(date, 'L dddd', timezone, props.locale);
 const formatGameTime = date => format(date, 'HH:mm', timezone, props.locale);
+
+function onChangeSeason(id) {
+  championshipId.value = id;
+  isLoaded.value = false;
+  execute();
+}
 </script>
 
 <template>
@@ -61,7 +90,19 @@ const formatGameTime = date => format(date, 'HH:mm', timezone, props.locale);
     <I18NProvider v-slot="{ t }" :locale="props.locale" :messages="messages">
       <ErrorNotice v-if="hasError" :error="error" />
 
+      <SeasonSelector
+        v-if="seasons.length > 0"
+        :seasons="seasons"
+        :championship-id="championshipId"
+        is-section-selection-disabled
+        @on-change-season="onChangeSeason"
+      />
+
       <LoadingIndicator v-if="isLoading" />
+
+      <h6 v-if="playoffs.length === 0 && isLoaded" class="text-center">
+        {{ t('playoffs.info') }}
+      </h6>
 
       <div v-for="playoff in playoffs" :key="`${playoff.divisionStage2Name}-${playoff.divisionStageNumber}`">
         <div class="section-title">
@@ -146,3 +187,7 @@ const formatGameTime = date => format(date, 'HH:mm', timezone, props.locale);
 <style src="@mjsz-vbr-elements/shared/css/components/badge.css" />
 
 <style src="@mjsz-vbr-elements/shared/css/components/error-notice.css" />
+
+<style src="@mjsz-vbr-elements/shared/css/components/form-field.css" />
+
+<style src="@mjsz-vbr-elements/shared/css/components/typography.css" />

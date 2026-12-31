@@ -53,9 +53,11 @@
     "teamScoringEfficiency": "Scoring Efficiency"
   },
   "playoffs": {
+    "info": "The play-offs haven’t started yet this season!",
     "Negyeddöntő": "Quarterfinal",
     "Elődöntő": "Semifinal",
-    "Döntő": "Final"
+    "Döntő": "Final",
+    "Bronzmérkőzés": "Bronze medal game"
   },
   "teams": {
     "tabs": {
