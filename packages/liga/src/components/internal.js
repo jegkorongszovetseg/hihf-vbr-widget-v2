@@ -1,5 +1,5 @@
 import { SORT_STATE_ASCEND, SORT_STATE_DESCEND } from '@mjsz-vbr-elements/core/constants';
-import { buildSectionTree, convertSeasons, convertTeams, getFirstPhaseId, head, InvalidSeasonName, removeUnneededPhases, selectFirstPhaseName, selectLastSections, WidgetError } from '@mjsz-vbr-elements/core/utils';
+import { buildSectionTree, convertSeasons, convertTeams, getFirstPhaseId, head, InvalidSeasonName, selectLastSections, WidgetError } from '@mjsz-vbr-elements/core/utils';
 
 export function transformSeasons(seasons, state) {
   if (seasons.length === 0)
@@ -7,11 +7,6 @@ export function transformSeasons(seasons, state) {
   state.seasons = convertSeasons(seasons);
   if (!state.championshipId)
     state.championshipId = head(state.seasons).championshipId;
-}
-
-export function transformStandingSections(sections, state) {
-  state.sections = removeUnneededPhases(sections);
-  state.section = selectFirstPhaseName(state.sections);
 }
 
 function filterStandingPhases(sections) {

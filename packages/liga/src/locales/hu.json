@@ -86,8 +86,8 @@
     "seasons": "Szezonok"
   },
   "standings": {
-    "live": "Élő",
-    "default": "Összesített"
+    "live": "Élő tabella",
+    "default": "Tabella"
   },
   "nationality": {
     "hu": "Magyar",

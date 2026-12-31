@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { useI18n } from '../composables';
 import BaseSelect from './BaseSelect.vue';
 import FormField from './FormField.vue';
@@ -63,11 +63,8 @@ const sectionId = computed({
   },
 });
 
-const phaseId = ref();
-
 function changePhase(id) {
   emit('onChangePhase', id);
-  phaseId.value = id;
 }
 </script>
 
