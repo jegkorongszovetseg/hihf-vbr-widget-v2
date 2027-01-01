@@ -53,9 +53,11 @@
     "teamScoringEfficiency": "Hatékonyság"
   },
   "playoffs": {
+    "info": "Ebben a szezonban a rájátszás még nem kezdődött el!",
     "Negyeddöntő": "Negyeddöntő",
     "Elődöntő": "Elődöntő",
-    "Döntő": "Döntő"
+    "Döntő": "Döntő",
+    "Bronzmérkőzés": "Bronzmérkőzés"
   },
   "teams": {
     "tabs": {
